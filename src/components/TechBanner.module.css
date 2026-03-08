@@ -1,0 +1,218 @@
+.section {
+    background: var(--white);
+    padding: 6rem 0 0;
+    border-top: 1px solid #ebebeb;
+}
+
+/* Section header */
+.header {
+    text-align: center;
+    padding: 0 2rem 4rem;
+}
+
+.headline {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.02em;
+    margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════
+   Flex accordion panels
+   ═══════════════════════════════════ */
+.panels {
+    display: flex;
+    height: 65vh;
+    min-height: 420px;
+    overflow: hidden;
+}
+
+/* Each panel — equal flex by default */
+.panel {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* Hovered panel expands dramatically */
+.panelActive {
+    flex: 4.5;
+}
+
+/* Siblings shrink to thin slivers */
+.panelInactive {
+    flex: 0.35;
+}
+
+/* ── Background image ── */
+.panelImg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1), filter 0.6s;
+    transform: scale(1.12);
+    will-change: transform;
+}
+
+.panelActive .panelImg {
+    /* Ken Burns: slow drift + slight scale change, alternates direction */
+    animation: kenBurns 7s ease-in-out infinite alternate;
+    filter: brightness(1);
+}
+
+.panelInactive .panelImg {
+    filter: brightness(0.35) saturate(0.3);
+    transform: scale(1.12);
+}
+
+@keyframes kenBurns {
+    0% {
+        transform: scale(1.08) translate(0px, 0px);
+    }
+
+    25% {
+        transform: scale(1.11) translate(-12px, -6px);
+    }
+
+    50% {
+        transform: scale(1.06) translate(8px, -4px);
+    }
+
+    75% {
+        transform: scale(1.10) translate(-6px, 6px);
+    }
+
+    100% {
+        transform: scale(1.08) translate(10px, 3px);
+    }
+}
+
+/* ── Gradient overlay ── */
+.panelOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.30) 45%,
+            rgba(0, 0, 0, 0.10) 100%);
+    z-index: 1;
+    transition: background 0.5s;
+}
+
+.panelActive .panelOverlay {
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.15) 55%,
+            transparent 100%);
+}
+
+.panelInactive .panelOverlay {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Vertical tag — always visible ── */
+.verticalTag {
+    position: absolute;
+    top: 1.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    transition: opacity 0.4s;
+}
+
+.panelActive .verticalTag {
+    opacity: 0;
+}
+
+/* ── Slide-up content on hover ── */
+.panelContent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.4s 0.15s, transform 0.4s 0.15s var(--ease-smooth);
+    pointer-events: none;
+}
+
+.panelContentVisible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.panelSub {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--magenta);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.panelLabel {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.panelCTA {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--magenta);
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius-pill);
+    margin-top: 0.75rem;
+    align-self: flex-start;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.panelCTA:hover {
+    background: #c4006b;
+    transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .panels {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .panel {
+        height: 160px;
+        flex: 1 !important;
+    }
+
+    .panelActive {
+        height: 320px;
+        flex: 1 !important;
+    }
+}

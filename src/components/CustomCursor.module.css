@@ -1,0 +1,57 @@
+.mainCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--magenta);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100002;
+    transform: translate3d(-100%, -100%, 0);
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+.secondaryCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(232, 0, 125, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100001;
+    transform: translate3d(-100%, -100%, 0);
+    margin: -13px 0 0 -13px;
+    /* Center based on 32px - 6px/2 approx */
+    /* Adjust margin to center circle around the dot */
+    margin: -16px 0 0 -16px;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+        width 0.3s ease,
+        height 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        margin 0.3s ease;
+}
+
+.hovering {
+    width: 70px;
+    height: 70px;
+    margin: -35px 0 0 -35px;
+    background: rgba(232, 0, 125, 0.1);
+    border-color: var(--magenta);
+    mix-blend-mode: multiply;
+}
+
+.hidden {
+    opacity: 0;
+}
+
+@media (pointer: coarse) {
+
+    .mainCursor,
+    .secondaryCursor {
+        display: none;
+    }
+}

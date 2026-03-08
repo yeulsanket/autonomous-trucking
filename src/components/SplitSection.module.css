@@ -1,0 +1,239 @@
+.section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90svh;
+    background: var(--white);
+    overflow: hidden;
+}
+
+/* ─── Left image column ─── */
+.imageCol {
+    padding: 4rem 2rem 4rem 4rem;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Video Panel (no image, dark card) ── */
+.videoPanel {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    max-height: 680px;
+    background: #0d0d0d;
+    cursor: pointer;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.4s var(--ease-smooth), border-color 0.4s;
+    outline: none;
+}
+
+.videoPanelHovered {
+    box-shadow: 0 32px 100px rgba(232, 0, 125, 0.25), 0 16px 50px rgba(0, 0, 0, 0.4);
+    border-color: rgba(232, 0, 125, 0.3);
+}
+
+/* Dark idle state — fills the panel */
+.idleState {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s var(--ease-smooth);
+}
+
+.idleHidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Subtle CSS grid overlay pattern */
+.gridLines {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Corner label bottom-right */
+.cornerLabel {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.75rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* Scramble PLAY button — centered in the dark panel */
+.playBtn {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+
+.playBtnHidden {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.playBtnText {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 4px 30px rgba(232, 0, 125, 0.15);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.videoPanel:hover .playBtnText {
+    background: rgba(232, 0, 125, 0.15);
+    border-color: rgba(232, 0, 125, 0.4);
+    box-shadow: 0 8px 40px rgba(232, 0, 125, 0.3);
+}
+
+/* The video — hidden until hovered */
+.hoverVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-smooth);
+}
+
+.hoverVideoVisible {
+    opacity: 1;
+}
+
+/* ─── Right content column ─── */
+.contentCol {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.headline {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 3.5rem;
+}
+
+/* ─── Keyword Stack ─── */
+.keywordStack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.keywordItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.keywordItem:last-child {
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.keywordItem:hover {
+    border-color: var(--magenta);
+}
+
+.num {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gray-400);
+    letter-spacing: 0.12em;
+    padding-top: 0.35rem;
+    flex-shrink: 0;
+    min-width: 2ch;
+    transition: color 0.25s;
+}
+
+.keywordItem:hover .num {
+    color: var(--magenta);
+}
+
+/* Scramble label — monospace so widths don't jump */
+.label {
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+    transition: color 0.25s;
+    min-width: 200px;
+}
+
+.keywordItem:hover .label {
+    color: var(--magenta);
+}
+
+.desc {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--gray-600);
+    line-height: 1.65;
+    max-width: 380px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    .section {
+        grid-template-columns: 1fr;
+    }
+
+    .imageCol {
+        padding: 3rem 1.5rem 1rem;
+    }
+
+    .imageWrap {
+        aspect-ratio: 16 / 9;
+        max-height: 300px;
+    }
+
+    .contentCol {
+        padding: 2rem 1.5rem 4rem;
+    }
+}

@@ -1,0 +1,142 @@
+.section {
+    background: #ffffff;
+    padding: 7rem 0;
+    border-top: 1px solid #ebebeb;
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+.eyebrow {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 3.5rem;
+}
+
+/* ── Marquee ── */
+.marqueeWrap {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid #ebebeb;
+    border-bottom: 1px solid #ebebeb;
+    padding: 1.5rem 0;
+    margin-bottom: 6rem;
+}
+
+/* Edge fade-out masks */
+.fadeLeft,
+.fadeRight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.fadeLeft {
+    left: 0;
+    background: linear-gradient(to right, #fff, transparent);
+}
+
+.fadeRight {
+    right: 0;
+    background: linear-gradient(to left, #fff, transparent);
+}
+
+.track {
+    display: flex;
+    gap: 3.5rem;
+    width: max-content;
+    will-change: transform;
+}
+
+.logo {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #c0c0c0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+
+.logo:hover {
+    color: #333;
+}
+
+/* ── Testimonial ── */
+.testimonial {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 4rem;
+}
+
+.quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: #111;
+    line-height: 1.55;
+}
+
+.attribution {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.name {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111;
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.role {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    color: #888;
+    margin-top: 0.2rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .inner {
+        padding: 0 1.5rem;
+    }
+
+    .testimonial {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
